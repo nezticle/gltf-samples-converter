@@ -48,6 +48,7 @@ public:
 
 private Q_SLOTS:
     void initTestCase();
+    void cleanupTestCase();
     void cleanup();
     void testRendering_data();
     void testRendering();
@@ -99,6 +100,12 @@ void tst_glTF2Tester::initTestCase()
     QByteArray msg;
     if (!QBaselineTest::connectToBaselineServer(&msg))
         QSKIP(msg);
+}
+
+
+void tst_glTF2Tester::cleanupTestCase()
+{
+    QBaselineTest::finalizeAndDisconnect();
 }
 
 
